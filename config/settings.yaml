@@ -1,26 +1,44 @@
 tickers:
   - AAPL.O
-  - MSFT.O
+  - TSLA.O
   - GOOGL.O
   - AMZN.O
   - META.O
+  - NVDA.O
 
-dates:
-  - 03/24
-  - 06/24
-  - 09/24
-  - 12/24
+# Maturity dates - 3rd Friday expiration dates to fetch data for
+# Format: YYYY-MM-DD (the actual option expiration date)
+
+# 5 Sets of maturities that hit ~30 and ~60 days DTE
+maturity_dates:
+# June 2024 to Nov 2025, 3rd Fridays
+  - 2024-06-21   # June 2024 monthly expiry
+  - 2024-07-19   # July 2024 monthly expiry
+  - 2024-08-16   # August 2024 monthly expiry
+  - 2024-09-20   # September 2024 monthly expiry
+  - 2024-10-18   # October 2024 monthly expiry
+  - 2024-11-15   # November 2024 monthly expiry
+  - 2024-12-20   # December 2024 monthly expiry
+  - 2025-01-17   # January 2025 monthly expiry
+  - 2025-02-21   # February 2025 monthly expiry
+  - 2025-03-21   # March 2025 monthly expiry
+  - 2025-04-18   # April 2025 monthly expiry
+  - 2025-05-16   # May 2025 monthly expiry
+  - 2025-06-20   # June 2025 monthly expiry
+  - 2025-07-18   # July 2025 monthly expiry
+  - 2025-08-15   # August 2025 monthly expiry
+  - 2025-09-19   # September 2025 monthly expiry
+  - 2025-10-17   # October 2025 monthly expiry
+  - 2025-11-21   # November 2025 monthly expiry
 
 settings:
-  maturity_targets: [30, 45]
-  maturity_tolerance: 7
-  strikes_around_atm: 5
-  strike_increment: 5
-  max_nan_percent: 3
-  max_optimization_iterations: 5
-  volume_fields: ["ACVOL_1", "VOLUME", "TRDVOL_1"]
-  eikon_app_key_env: "aee64c88726a4b4b926a841362910249bda947eb"
+  lookback_trading_days: 60        # Fetch data from N trading days before expiry
+  strikes_around_atm: 3            # 2 above + 2 below ATM
+  strike_increment: 5              # $5 strike increments
+  max_nan_percent: 3               # Target <3% NaN per row
+  volume_fields: ["ACVOL_UNS", "TRDVOL_1", "ACVOL_1", "NUM_MOVES"]
+  eikon_app_key_env: "EIKON_APP_KEY"
 
 output:
-  filename: "options_data.csv"
+  filename: "options_timeseries.csv"
   directory: "data/output"

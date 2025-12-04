@@ -18,10 +18,13 @@ def load_config(path: Path) -> Dict[str, Any]:
         raise ConfigError(f"Config file not found: {path}")
     with path.open("r", encoding="utf-8") as fh:
         data = yaml.safe_load(fh) or {}
-    required_keys = ["tickers", "dates", "settings", "output"]
+    required_keys = ["tickers", "settings", "output"]
     for key in required_keys:
         if key not in data:
             raise ConfigError(f"Missing required config section: {key}")
+    # Require either 'dates' or 'maturity_dates'
+    if "dates" not in data and "maturity_dates" not in data:
+        raise ConfigError("Missing required config section: 'dates' or 'maturity_dates'")
     return data
 
 

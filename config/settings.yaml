@@ -1,0 +1,26 @@
+tickers:
+  - AAPL.O
+  - MSFT.O
+  - GOOGL.O
+  - AMZN.O
+  - META.O
+
+dates:
+  - 03/24
+  - 06/24
+  - 09/24
+  - 12/24
+
+settings:
+  maturity_targets: [30, 45]
+  maturity_tolerance: 7
+  strikes_around_atm: 5
+  strike_increment: 5
+  max_nan_percent: 3
+  max_optimization_iterations: 5
+  volume_fields: ["ACVOL_1", "VOLUME", "TRDVOL_1"]
+  eikon_app_key_env: "aee64c88726a4b4b926a841362910249bda947eb"
+
+output:
+  filename: "options_data.csv"
+  directory: "data/output"

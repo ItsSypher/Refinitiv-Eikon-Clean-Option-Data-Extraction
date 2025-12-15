@@ -42,8 +42,9 @@ env/
 htmlcov/
 
 # Data output (regenerable)
-data/output/*.csv
+#data/output/*.csv
 data/output/*.parquet
+data/output/*.xlsx
 
 # Environment variables / secrets
 .env
@@ -55,3 +56,5 @@ data/output/*.parquet
 
 # Logs
 *.log
+
+.python-version
